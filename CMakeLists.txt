@@ -1,0 +1,34 @@
+cmake_minimum_required(VERSION 3.28)
+
+project(Engine3D
+    VERSION 1.0
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(SDL2 REQUIRED)
+
+# Biblioteca da engine
+add_library(Engine3DLib
+    src/SDL2App.cpp
+    src/Vector4D.cpp
+)
+
+target_include_directories(Engine3DLib PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(Engine3DLib PUBLIC
+    SDL2::SDL2
+)
+
+# Aplicação principal
+add_executable(Engine3D
+    src/main.cpp
+)
+
+target_link_libraries(Engine3D PRIVATE
+    Engine3DLib
+)
