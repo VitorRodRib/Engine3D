@@ -32,3 +32,19 @@ add_executable(Engine3D
 target_link_libraries(Engine3D PRIVATE
     Engine3DLib
 )
+
+# Testes
+add_executable(Vector4DTests
+    tests/Vector4DTests.cpp
+)
+
+target_link_libraries(Vector4DTests PRIVATE
+    Engine3DLib
+)
+
+# Comando personalizado
+add_custom_target(test
+    COMMAND Vector4DTests
+    DEPENDS Vector4DTests
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+)
