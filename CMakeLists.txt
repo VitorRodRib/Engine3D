@@ -14,6 +14,7 @@ find_package(SDL2 REQUIRED)
 add_library(Engine3DLib
     src/SDL2App.cpp
     src/Vector4D.cpp
+    src/Mesh.cpp
 )
 
 target_include_directories(Engine3DLib PUBLIC
