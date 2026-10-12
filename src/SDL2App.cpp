@@ -48,6 +48,18 @@ void SDL2App::run() {
     }
 }
 
+SDL_Renderer* SDL2App::getRenderer() const {
+    return renderer;
+}
+
+SDL_Window* SDL2App::getWindow() const {
+    return window;
+}
+
+bool SDL2App::isRunning() const {
+    return running;
+}
+
 void SDL2App::handleEvents() {
     SDL_Event event;
 

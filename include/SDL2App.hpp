@@ -11,6 +11,10 @@ public:
     bool init(const char *title, int width, int height);
     void run();
 
+    SDL_Renderer* getRenderer() const;
+    SDL_Window* getWindow() const;
+    bool isRunning() const;
+
 protected:
     virtual void update();
     virtual void render();
