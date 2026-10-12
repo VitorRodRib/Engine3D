@@ -1,7 +1,12 @@
-#include "SDL2App.hpp"
+#include "Engine.hpp"
 
 int main() {
-    SDL2App *app = new SDL2App();
-    app->init("Teste", 1200, 600);
-    app->run();
+    Engine engine;
+
+    if(!engine.init("Engine3D", 1280, 720))
+        return 1;
+
+    engine.run();
+
+    return 0;
 }

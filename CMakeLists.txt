@@ -15,6 +15,8 @@ add_library(Engine3DLib
     src/SDL2App.cpp
     src/Vector4D.cpp
     src/Mesh.cpp
+    src/Model3D.cpp
+    src/Engine.cpp
 )
 
 target_include_directories(Engine3DLib PUBLIC
