@@ -46,11 +46,19 @@ add_executable(MeshTests
     tests/MeshTests.cpp    
 )
 
+add_executable(Matrix4x4Tests
+    tests/Matrix4x4Tests.cpp
+)
+
 target_link_libraries(Vector4DTests PRIVATE
     Engine3DLib
 )
 
 target_link_libraries(MeshTests PRIVATE
+    Engine3DLib
+)
+
+target_link_libraries(Matrix4x4Tests PRIVATE
     Engine3DLib
 )
 
@@ -61,6 +69,9 @@ add_custom_target(test
 
     COMMAND MeshTests
     DEPENDS MeshTests
+
+    COMMAND Matrix4x4Tests
+    DEPENDS Matrix4x4Tests
 
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 )
