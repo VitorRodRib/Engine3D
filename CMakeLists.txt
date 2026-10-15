@@ -14,6 +14,7 @@ find_package(SDL2 REQUIRED)
 add_library(Engine3DLib
     src/SDL2App.cpp
     src/Vector4D.cpp
+    src/Matrix4x4.cpp
     src/Mesh.cpp
     src/Model3D.cpp
     src/Engine.cpp
@@ -42,7 +43,7 @@ add_executable(Vector4DTests
 )
 
 add_executable(MeshTests
-    tests/MeshTests.cpp
+    tests/MeshTests.cpp    
 )
 
 target_link_libraries(Vector4DTests PRIVATE
