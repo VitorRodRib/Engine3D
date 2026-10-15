@@ -49,7 +49,7 @@ Matrix4x4 Matrix4x4::rotationY(float radians) {
 
     roty_matrix.at(0, 0) = cos(radians);
     roty_matrix.at(0, 2) = sin(radians);
-    roty_matrix.at(2, 0) = -roty_matrix.at(2, 0);
+    roty_matrix.at(2, 0) = -roty_matrix.at(0, 2);
     roty_matrix.at(2, 2) = roty_matrix.at(0, 0);
 
     return roty_matrix;
