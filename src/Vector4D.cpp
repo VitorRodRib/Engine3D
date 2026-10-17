@@ -1,7 +1,7 @@
 #include "Vector4D.hpp"
 #include <cmath>
 
-Vector4D::Vector4D(float x, float y, float z, float w = 0.0f) {
+Vector4D::Vector4D(float x, float y, float z, float w) {
     this->x = x;
     this->y = y;
     this->z = z;
