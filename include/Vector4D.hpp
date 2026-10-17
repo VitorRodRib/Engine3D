@@ -8,6 +8,7 @@ public:
     float z;
     float w;
     
+    Vector4D();
     Vector4D(float x, float y, float z, float w = 0.0f);
 
     Vector4D operator +(const Vector4D &other) const;
