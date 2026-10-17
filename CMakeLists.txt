@@ -17,6 +17,7 @@ add_library(Engine3DLib
     src/Matrix4x4.cpp
     src/Mesh.cpp
     src/Model3D.cpp
+    src/Transform.cpp
     src/Engine.cpp
 )
 
