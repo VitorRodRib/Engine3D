@@ -20,6 +20,7 @@ add_library(Engine3DLib
     src/Transform.cpp
     src/Camera.cpp
     src/Object.cpp
+    src/Scene.cpp
     src/Engine.cpp
 )
 
