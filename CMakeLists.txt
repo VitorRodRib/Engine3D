@@ -19,6 +19,7 @@ add_library(Engine3DLib
     src/Model3D.cpp
     src/Transform.cpp
     src/Camera.cpp
+    src/Object.cpp
     src/Engine.cpp
 )
 
