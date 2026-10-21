@@ -21,6 +21,7 @@ add_library(Engine3DLib
     src/Camera.cpp
     src/Object.cpp
     src/Scene.cpp
+    src/Renderer3D.cpp
     src/Engine.cpp
 )
 
