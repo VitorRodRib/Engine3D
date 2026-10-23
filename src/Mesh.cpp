@@ -1,5 +1,8 @@
 #include "Mesh.hpp"
 #include <stdexcept>
+#include <fstream>
+#include <sstream>
+#include <iostream>
 
 void Mesh::addVertex(const Vector4D &vertex) {
     vertices.push_back(vertex);
@@ -77,4 +80,90 @@ const std::vector<Triangle>& Mesh::getTriangles() const {
     return triangles;
 }
 
+bool Mesh::loadFromOBJ(const std::string& filepath) {
+    std::ifstream file(filepath);
 
+    if(!file.is_open())
+        return false;
+
+    std::vector<Vector4D> loadedVertices;
+    std::vector<Triangle> loadedTriangles;
+
+    std::string line;
+
+    while(std::getline(file, line)) {
+        std::istringstream stream(line);
+        std::string type;
+
+        if(!(stream >> type) || type[0] == '#')
+            continue;
+
+        if(type == "v") {
+            float x, y, z;
+
+            if(!(stream >> x >> y >> z))
+                return false;
+
+            loadedVertices.emplace_back(x, y, z, 1.0f);
+        }
+        else if(type == "f") {
+            std::vector<uint32_t> faceIndices; // Triangle usa uint_32 para os indices
+            std::string token;
+            int index;
+            int resolvedIndex;
+
+            while(stream >> token) {
+                // f 1 2 3
+                const size_t slashPos = token.find('/');
+                const std::string substrVertex = token.substr(0, slashPos);
+
+                if(substrVertex.empty())
+                    return false;
+
+                try {
+                    size_t parsedChars = 0;
+                    index = std::stoi(substrVertex, &parsedChars);
+
+                    if(parsedChars != substrVertex.size())
+                        return false;
+                } catch(...) {
+                    return false;
+                }
+
+                if(index == 0) {
+                    return false;
+                }
+                else if(index > 0) {
+                    resolvedIndex = index - 1;
+                }
+                else {
+                    resolvedIndex = loadedVertices.size() + index;
+                }
+
+                if(resolvedIndex < 0 || resolvedIndex >= loadedVertices.size())
+                    return false;
+                    
+                faceIndices.push_back(static_cast<uint32_t>(resolvedIndex));
+            }
+
+            if(faceIndices.size() < 3)
+                return false;
+
+            for(size_t i = 1; i + 1 < faceIndices.size(); ++i) {
+                loadedTriangles.push_back({
+                        faceIndices[0],
+                        faceIndices[i],
+                        faceIndices[i+1]
+                });
+            }
+        }
+    }
+
+    if(file.bad() || loadedVertices.empty() || loadedTriangles.empty())
+        return false;
+
+    vertices  = std::move(loadedVertices);
+    triangles = std::move(loadedTriangles);
+
+    return true;
+}

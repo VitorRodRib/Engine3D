@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <vector>
 #include <cstdint>
+#include <string>
 
 typedef struct {
     uint32_t indices[3];
@@ -12,7 +13,7 @@ typedef struct {
 
 class Mesh {
 public:
-    void addVertex(const Vector4D &vertex);
+    void addVertex(const Vector4D& vertex);
     void addTriangle(uint32_t a, uint32_t b, uint32_t c);
 
     void addVertices(const std::initializer_list<Vector4D> newVertices);
@@ -28,6 +29,8 @@ public:
 
     const std::vector<Vector4D>& getVertices() const;
     const std::vector<Triangle>& getTriangles() const;
+
+    bool loadFromOBJ(const std::string& filepath);
 
 private:
     std::vector<Vector4D> vertices;
