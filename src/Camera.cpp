@@ -107,23 +107,28 @@ void Camera::setPerspective(
 }
 
 Matrix4x4 Camera::getViewMatrix() const {
-    Matrix4x4 viewMatrix = Matrix4x4();
+    Matrix4x4 viewMatrix;
 
     viewMatrix.at(0, 0) = right.x;
     viewMatrix.at(0, 1) = right.y;
     viewMatrix.at(0, 2) = right.z;
+    viewMatrix.at(0, 3) = -(right.x * position.x +
+                            right.y * position.y +
+                            right.z * position.z);
 
     viewMatrix.at(1, 0) = up.x;
     viewMatrix.at(1, 1) = up.y;
     viewMatrix.at(1, 2) = up.z;
+    viewMatrix.at(1, 3) = -(up.x * position.x +
+                            up.y * position.y +
+                            up.z * position.z);
 
     viewMatrix.at(2, 0) = -look.x;
     viewMatrix.at(2, 1) = -look.y;
     viewMatrix.at(2, 2) = -look.z;
-
-    viewMatrix.at(3, 0) = position.x;
-    viewMatrix.at(3, 1) = position.y;
-    viewMatrix.at(3, 2) = position.z;
+    viewMatrix.at(2, 3) = position.x * look.x +
+                          position.y * look.y +
+                          position.z * look.z;
 
     return viewMatrix;
 }
