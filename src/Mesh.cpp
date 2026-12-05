@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <algorithm>
 
 void Mesh::addVertex(const Vector4D &vertex) {
     vertices.push_back(vertex);
@@ -166,4 +167,45 @@ bool Mesh::loadFromOBJ(const std::string& filepath) {
     triangles = std::move(loadedTriangles);
 
     return true;
+}
+
+// Calcula o fator de normalização para o tamanho
+// das unidades de dimensão (targetSize)
+float Mesh::getNormalizationFactor(float targetSize) {
+    if(vertices.empty())
+        return 0.0f;
+
+    float minX = vertices[0].x;
+    float minY = vertices[0].y;
+    float minZ = vertices[0].z;
+
+    float maxX = vertices[0].x;
+    float maxY = vertices[0].y;
+    float maxZ = vertices[0].z;
+
+    // Calcula os limites da bounding box
+    for (const auto& vertex : vertices) {
+        minX = std::min(minX, vertex.x);
+        minY = std::min(minY, vertex.y);
+        minZ = std::min(minZ, vertex.z);
+
+        maxX = std::max(maxX, vertex.x);
+        maxY = std::max(maxY, vertex.y);
+        maxZ = std::max(maxZ, vertex.z);
+    }
+
+    float sizeX = maxX - minX;
+    float sizeY = maxY - minY;
+    float sizeZ = maxZ - minZ;
+
+    float maxDimension = std::max({
+        sizeX,
+        sizeY,
+        sizeZ
+    });
+
+    if (maxDimension <= 0.0f)
+        return 0.0f;
+
+    return targetSize / maxDimension;
 }

@@ -32,6 +32,10 @@ public:
 
     bool loadFromOBJ(const std::string& filepath);
 
+    // Calcula o fator de normalização para o tamanho
+    // das unidades de dimensão (targetSize)
+    float getNormalizationFactor(float targetSize = 2.0f);
+
 private:
     std::vector<Vector4D> vertices;
     std::vector<Triangle> triangles;
