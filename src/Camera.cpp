@@ -35,6 +35,14 @@ const Vector4D& Camera::getRotation() const {
     return rotation;
 }
 
+void Camera::setCameraSpeed(const float speed) {
+    this->cameraSpeed = speed;
+}
+
+const float Camera::getCameraSpeed() const {
+    return cameraSpeed;
+}
+
 const Vector4D& Camera::getRight() const {
     return right;
 }

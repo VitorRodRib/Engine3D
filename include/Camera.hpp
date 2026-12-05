@@ -15,6 +15,11 @@ public:
     const Vector4D& getPosition() const;
     const Vector4D& getRotation() const;
 
+    // Velocidade
+    void setCameraSpeed(const float speed);
+
+    const float getCameraSpeed() const;
+
     // Vetores auxiliares
     const Vector4D& getRight() const;
     const Vector4D& getUp() const;
@@ -45,6 +50,8 @@ private:
     float aspectRatio;
     float nearPlane;
     float farPlane;
+
+    float cameraSpeed;
 };
 
 #endif
