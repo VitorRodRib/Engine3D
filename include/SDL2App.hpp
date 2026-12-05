@@ -20,6 +20,8 @@ protected:
     virtual void render();
     virtual void handleEvents();
 
+    void stop();
+
 private:
     void shutdown();
 

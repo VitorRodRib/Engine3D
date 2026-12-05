@@ -60,6 +60,10 @@ bool SDL2App::isRunning() const {
     return running;
 }
 
+void SDL2App::stop() {
+    running = false;
+}
+
 void SDL2App::handleEvents() {
     SDL_Event event;
 
